@@ -2,10 +2,10 @@
 
 **This installation is required only once per cluster.**
 
-[ArtifactHub - external-dns](https://artifacthub.io/packages/helm/bitnami/external-dns)
+[GitHub - external-dns](https://github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns)
 
 ```shell
-helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/
 helm repo update
 ```
 
@@ -18,7 +18,7 @@ helm repo update
   ```
   
   ```shell
-  helm upgrade --install external-dns --namespace external-dns --values values.yaml bitnami/external-dns --version=6.38.0
+  helm upgrade --install external-dns --namespace external-dns --values values.yaml external-dns/external-dns --version=1.19.0
   ```
 
 * Check if ExternalDNS Pod is up and running
