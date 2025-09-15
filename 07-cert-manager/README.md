@@ -19,7 +19,7 @@ kubectl create namespace cert-manager
 ```
 
 ```shell
-helm upgrade --install cert-manager jetstack/cert-manager --namespace cert-manager --version v1.14.4 --set installCRDs=true
+helm upgrade --install cert-manager jetstack/cert-manager --namespace cert-manager --version v1.18.2 --set crds.enabled=true
 ```
 
 ## Configuration for route53
@@ -40,4 +40,4 @@ kubectl apply -f clusterissuer.yaml
 kubectl apply -f certificate.yaml
 ```
 
-* last step: activate in NGINX Ingress Controler default-ssl-certificate
+* last step: activate the `default-ssl-certificate` in NGINX Ingress Controller `values.yaml` and update helm release

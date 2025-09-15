@@ -184,7 +184,11 @@ kubectl get -f php-apache-hpa.yaml
 
 ```shell
 kubectl run -i --tty load-generator --image=busybox /bin/sh # if you run a brand new Pod or
-kubectl attach load-generator -c load-generator -i -t # if you want to use it again after you exit it
+
+# Optional step:
+# kubectl attach load-generator -c load-generator -i -t # if you want to use it again after you exit it
+
+# Then execute (with your personal namespace)
 while true; do wget -q -O- http://php-apache.YOUR-NAMESPACE.svc.cluster.local; done
 ```
 

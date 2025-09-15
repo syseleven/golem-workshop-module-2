@@ -4,26 +4,43 @@ sources:
   - service
   - ingress
 
-## The DNS provider where the DNS records will be created (options: aws, digitalocean, google, inmemory, azure, rfc2136 )
-provider: aws
+## Provider-specific configuration for AWS Route53
+provider:
+  name: aws
 
-# AWS Access keys to inject as environment variables
-aws:
-  credentials:
-    accessKey: "CHANGEME" # <-- please adjust
-    secretKey: "CHANGEME" # <-- please adjust
-    mountPath: "/.aws"
-    region: "eu-central-1"
-    zoneType: "public"
-    batchChangeSize: 1000
+secretConfiguration:
+  enabled: true
+  mountPath: /opt/secrets
+  # below adjust "CHANGEME" with credentials (plaintext - DO NOT ENCODE BASE64)
+  data:
+    my_credentials: |
+      [default]
+      aws_access_key_id = "CHANGEME"
+      aws_secret_access_key = "CHANGEME"
+
+extraVolumes:
+  - name: aws-credentials
+    secret:
+      secretName: external-dns
+
+extraVolumeMounts:
+  - name: aws-credentials
+    mountPath: /etc/aws/credentials
+    readOnly: true
+
+env:
+  - name: AWS_SHARED_CREDENTIALS_FILE
+    value: /etc/aws/credentials/my_credentials
+  - name: AWS_DEFAULT_REGION
+    value: eu-central-1
 
 ## Limit possible target zones by domain suffixes (optional)
 domainFilters: [metakube.org]
 ## Adjust the interval for DNS updates
-interval: "1m"
+interval: 1m
 
 # Registry to use for ownership (txt or noop)
-registry: "txt"
+registry: txt
 
 # When using the TXT registry, a name that identifies this instance of ExternalDNS
 txtOwnerId: "golem-workshop"
@@ -34,7 +51,7 @@ policy: sync
 ## CPU and Memory limit and request for external-dns
 resources:
   limits:
-    memory: 50Mi
+    memory: 100Mi
   requests:
-    memory: 50Mi
-    cpu: 10m
+    memory: 100Mi
+    cpu: 20m
