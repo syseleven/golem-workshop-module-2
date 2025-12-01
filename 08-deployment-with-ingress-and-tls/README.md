@@ -15,7 +15,7 @@
 
 ## Exercise
 
-Deploy a web application that makes use of external-dns, cert-manager and ingress-nginx.
+Deploy a web application that makes use of external-dns, cert-manager and ingress-controller.
 
 * Edit hostnames in `web-application/deployment/ingress.yaml`
 
@@ -33,23 +33,17 @@ Deploy a web application that makes use of external-dns, cert-manager and ingres
 
 ## Verify
 
-* Watch the logs of external-dns, cert-manager and ingress-nginx
+* Watch the logs of external-dns, cert-manager and ingress-controller
 
   ```shell
   kubectl -n external-dns logs -f deployments/external-dns
   
   kubectl -n cert-manager logs -f deployments/cert-manager
   
-  kubectl -n ingress-nginx logs -f deployments/ingress-nginx-controller
-  ```
-
-* for ingress-nginx please notice the log line:
-
-  ```shell
-  Error getting SSL certificate ... local SSL certificate ... was not found. Using default certificate
+  kubectl -n traefik logs -f deployments/traefik
   ```
 
 ## Conclusion
 
-* the web application in your personal namespace is now fully integrated into cert-manager, external-dns and ingress-nginx
+* the web application in your personal namespace is now fully integrated into cert-manager, external-dns and ingress-controller
 * you can control certificate, dns entries and http routes completely through k8s resources

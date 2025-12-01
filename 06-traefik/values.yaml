@@ -1,0 +1,16 @@
+deployment:
+  enabled: true
+  kind: Deployment
+  replicas: 3
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 90Mi
+
+  autoscaling:
+    enabled: false
+    minReplicas: 3
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 50
+    targetMemoryUtilizationPercentage: 50
