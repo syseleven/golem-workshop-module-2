@@ -40,4 +40,6 @@ kubectl apply -f clusterissuer.yaml
 kubectl apply -f certificate.yaml
 ```
 
-* last step: activate the `default-ssl-certificate` in NGINX Ingress Controller `values.yaml` and update helm release
+## Enable default certificate
+
+* If you have chosen traefik as an ingress-controller, apply the traefik default `tlsstore.yaml`.

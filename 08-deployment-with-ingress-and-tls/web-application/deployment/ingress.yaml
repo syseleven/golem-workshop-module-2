@@ -2,16 +2,10 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: web-application
-  annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
 spec:
-  ingressClassName: nginx
-  tls:
-    - hosts:
-        - web-application-CHANGEME.workshop.metakube.org # <-- adjust here
-      secretName: workshop-tls-cert
+  ingressClassName: traefik
   rules:
-    - host: web-application-CHANGEME.workshop.metakube.org # <-- adjust here
+    - host: CHANGEME.workshop.metakube.org # <-- adjust here
       http:
         paths:
           - path: /
